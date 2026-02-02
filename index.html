@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Proposal ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    z-index: 2;
+}
+
+h1 {
+    color: #ff2f68;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 38px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: #ff2f68;
+    color: white;
+}
+
+#noBtn {
+    background: #ddd;
+    position: absolute;
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.popup-box {
+    background: white;
+    padding: 45px;
+    border-radius: 30px;
+    text-align: center;
+    animation: bounce 0.9s ease;
+}
+
+@keyframes bounce {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.popup-box h2 {
+    color: #ff2f68;
+}
+
+/* Emoji rain */
+.emoji {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    animation: fall linear forwards;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💍 Kya aap mujh se shadi karengi? 💍</h1>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>Thank you meri jaan 😘</h2>
+        <p>Main tumse bahut bahut pyaar karta hoon ❤️</p>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const popup = document.getElementById("popup");
+
+const emojis = ["❤️","💖","💘","💞","💓","😍","🥰","💑","💍","😘"];
+
+// No button bhagna
+function moveNoBtn() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoBtn);
+noBtn.addEventListener("click", moveNoBtn);
+
+// Emoji rain for 10 seconds
+function startEmojiRain() {
+    const interval = setInterval(() => {
+        const emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.fontSize = (24 + Math.random() * 26) + "px";
+        emoji.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(() => emoji.remove(), 6000);
+    }, 100);
+
+    setTimeout(() => clearInterval(interval), 10000);
+}
+
+// Yes click
+yesBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+    startEmojiRain();
+});
+</script>
+
+</body>
+</html>
